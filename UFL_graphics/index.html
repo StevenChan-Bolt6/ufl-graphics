@@ -195,6 +195,7 @@
                 standbyText: "STANDBY",
                 line1Text: "",
                 line2Text: "",
+                homeTeam: "",
                 homeTeamLogo: "",
                 showHomeTeamLogo: true,
                 connectionStatusText: "Disconnected",
@@ -350,9 +351,18 @@
                     //detroit - Michigan Panthers
                     //sananton - San Antonio Brahmas
                     //stlouis - St. Louis Battlehawks
-                    var homeTeamLogoPath = this.defaultNatsServer.split('-')[1].trim() + ".png"
-                    this.homeTeamLogo = "images/" + homeTeamLogoPath
-                    console.log(this.homeTeamLogo)
+
+                    try {
+                      var homeTeamLogoPath = this.defaultNatsServer.split('-')[1].trim() + ".png"
+                        this.homeTeamLogo = "images/" + homeTeamLogoPath
+                        console.log(this.homeTeamLogo)
+                    } catch (err) {
+                        console.error("Couldn't parse homeTeamLogo from NATs, using params")
+                        this.homeTeam = params.get("home_team")
+                        if (this.homeTeam != null) {
+                            this.homeTeamLogo = "images/" + this.homeTeam + ".png"
+                        }
+                    }
                 }
 
                 this.defaultNatsTopic = params.get("nats_topic")
